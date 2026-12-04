@@ -3,7 +3,7 @@
 green='\033[0;32m'
 red='\033[0;31m'
 nocolor='\033[0m'
-deps="git meson ninja patchelf unzip curl pip flex bison zip glslang glslangValidator wget patch"
+deps="git meson ninja patchelf unzip curl pip3 flex bison zip glslangValidator wget patch ccache"
 workdir="$(pwd)/turnip_workdir"
 ndkver="android-ndk-r29"
 ndk="$workdir/$ndkver/toolchains/llvm/prebuilt/linux-x86_64/bin"
@@ -41,7 +41,7 @@ check_deps(){
 	fi
 
 	echo "Installing python Mako dependency..."
-	pip install mako &> /dev/null || true
+	pip3 install --break-system-packages mako pyyaml packaging &> /dev/null || true
 }
 
 prepare_workdir(){
@@ -59,14 +59,6 @@ prepare_workdir(){
 	if [ ! -d "$srcfolder" ]; then
 		git clone "$mesasrc" --depth 200 -b "$mesabranch" "$srcfolder"
 	fi
-	
-	cd "$srcfolder"
-	# Steven's SPIRV fallback logic for stability
-	mkdir -p subprojects
-	cd subprojects
-	[ ! -d "spirv-tools" ] && git clone --depth=1 https://github.com/KhronosGroup/SPIRV-Tools.git spirv-tools || true
-	[ ! -d "spirv-headers" ] && git clone --depth=1 https://github.com/KhronosGroup/SPIRV-Headers.git spirv-headers || true
-	cd ..
 }
 
 apply_master_nightly_patches(){
@@ -74,13 +66,21 @@ apply_master_nightly_patches(){
 	git config --global user.email "builder@localhost"
 	git config --global user.name "Builder"
 
-	# 1. Apply COMPREHENSIVE Community Patches
+	# 1. Apply COMPREHENSIVE Community Patches (only if they apply cleanly without conflict markers)
 	if [[ "$variant" == *"a8xx"* ]]; then
-		echo "Applying COMPLETE Master A8xx Nightly patch (DiskDVD Extensions + WB Base)..."
-		git apply --3way --whitespace=nowarn "../../patch/a8xx_master_nightly.patch" || echo "Warning: A8xx patch applied with 3-way merge"
+		echo "Checking Master A8xx Nightly patch..."
+		if git apply --check --whitespace=nowarn "../../patch/a8xx_master_nightly.patch" 2>/dev/null; then
+			git apply --whitespace=nowarn "../../patch/a8xx_master_nightly.patch"
+		else
+			echo "Notice: a8xx_master_nightly.patch skipped (already upstreamed or conflicts with current Mesa main)"
+		fi
 	else
-		echo "Applying COMPLETE A6xx Clean Nightly patch (WB Clean-26 logic)..."
-		git apply --3way --whitespace=nowarn "../../patch/a6xx_clean_nightly.patch" || echo "Warning: A6xx patch applied with 3-way merge"
+		echo "Checking A6xx Clean Nightly patch..."
+		if git apply --check --whitespace=nowarn "../../patch/a6xx_clean_nightly.patch" 2>/dev/null; then
+			git apply --whitespace=nowarn "../../patch/a6xx_clean_nightly.patch"
+		else
+			echo "Notice: a6xx_clean_nightly.patch skipped (already upstreamed or conflicts with current Mesa main)"
+		fi
 	fi
 
 	# 2. Apply Your Custom 16g Scissor Clamp fix
@@ -97,37 +97,20 @@ apply_master_nightly_patches(){
 		sed -i '/a7xx_gen1 = GPUProps(/a \        has_early_preamble = False,' src/freedreno/common/freedreno_devices.py || true
 	fi
 
-	# 5. Apply Android compatibility hacks
-	echo "Applying android compatibility hacks..."
-	sed -i 's/typedef const native_handle_t\* buffer_handle_t;/typedef void\* buffer_handle_t;/g' include/android_stub/cutils/native_handle.h || true
-	sed -i 's/, hnd->handle/, (void \*)hnd->handle/g' src/util/u_gralloc/u_gralloc_fallback.c || true
-	sed -i 's/native_buffer->handle->/((const native_handle_t \*)native_buffer->handle)->/g' src/vulkan/runtime/vk_android.c || true
-
-	# 6. Apply manual extra patch if provided (this covers your manual tweaks)
+	# 5. Apply manual extra patch if provided (this covers your manual tweaks)
 	if [ -n "$EXTRA_PATCH" ] && [ -f "../../$EXTRA_PATCH" ]; then
 		echo "Applying manual extra patch: $EXTRA_PATCH"
-		git apply --3way "../../$EXTRA_PATCH" || true
+		if git apply --check --whitespace=nowarn "../../$EXTRA_PATCH" 2>/dev/null; then
+			git apply --whitespace=nowarn "../../$EXTRA_PATCH"
+		else
+			echo "Warning: manual extra patch $EXTRA_PATCH did not apply cleanly, skipping"
+		fi
 	fi
 }
 
 build_lib_for_android(){
 	cd "$workdir/$srcfolder"
 	echo "==== Compiling True Upstream Nightly ===="
-
-	mkdir -p "$workdir/bin"
-	ln -sf "$ndk/clang" "$workdir/bin/cc"
-	ln -sf "$ndk/clang++" "$workdir/bin/c++"
-	export PATH="$workdir/bin:$ndk:$PATH"
-	export CC=clang
-	export CXX=clang++
-	export AR=llvm-ar
-	export RANLIB=llvm-ranlib
-	export STRIP=llvm-strip
-	export OBJDUMP=llvm-objdump
-	export OBJCOPY=llvm-objcopy
-	export LDFLAGS="-fuse-ld=lld"
-	export CFLAGS="-D__ANDROID__ -Wno-error -Wno-deprecated-declarations -Wno-incompatible-pointer-types-discards-qualifiers -Wno-incompatible-pointer-types"
-	export CXXFLAGS="-D__ANDROID__ -Wno-error -Wno-deprecated-declarations -Wno-incompatible-pointer-types-discards-qualifiers -Wno-incompatible-pointer-types"
 
 	GITHASH=$(git rev-parse --short HEAD)
 	MESA_VERSION=$(cat VERSION 2>/dev/null | sed 's/-devel.*//' | tr -d '[:space:]' || echo "unknown")
@@ -137,10 +120,14 @@ build_lib_for_android(){
 ar = '$ndk/llvm-ar'
 c = ['ccache', '$ndk/aarch64-linux-android$sdkver-clang']
 cpp = ['ccache', '$ndk/aarch64-linux-android$sdkver-clang++', '-fno-exceptions', '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '--start-no-unused-arguments', '-static-libstdc++', '--end-no-unused-arguments']
-c_ld = '$ndk/ld.lld'
-cpp_ld = '$ndk/ld.lld'
+c_ld = 'lld'
+cpp_ld = 'lld'
 strip = '$ndk/llvm-strip'
 pkg-config = ['env', 'PKG_CONFIG_LIBDIR=$ndk/pkg-config', '/usr/bin/pkg-config']
+
+[built-in options]
+c_args = ['-Wno-error', '-Wno-deprecated-declarations', '-Wno-incompatible-pointer-types-discards-qualifiers', '-Wno-incompatible-pointer-types']
+cpp_args = ['-Wno-error', '-Wno-deprecated-declarations', '-Wno-incompatible-pointer-types-discards-qualifiers', '-Wno-incompatible-pointer-types']
 
 [host_machine]
 system = 'android'
@@ -150,18 +137,17 @@ endian = 'little'
 EOF
 
 	cat <<EOF >"native.txt"
-[build_machine]
-c = ['ccache', 'clang']
-cpp = ['ccache', 'clang++']
-ar = 'llvm-ar'
-strip = 'llvm-strip'
-c_ld = 'ld.lld'
-cpp_ld = 'ld.lld'
-system = 'linux'
-cpu_family = 'x86_64'
-cpu = 'x86_64'
-endian = 'little'
+[binaries]
+c = ['ccache', 'gcc']
+cpp = ['ccache', 'g++']
+ar = 'ar'
+strip = 'strip'
 EOF
+
+	RECONF_ARG=""
+	if [ -f "build-android-aarch64/build.ninja" ]; then
+		RECONF_ARG="--reconfigure"
+	fi
 
 	meson setup build-android-aarch64 \
 		--cross-file "android-aarch64.txt" \
@@ -172,7 +158,7 @@ EOF
 		-Dstrip=true \
 		-Dplatforms=android \
 		-Dvideo-codecs= \
-		-Dplatform-sdk-version=36 \
+		-Dplatform-sdk-version=$sdkver \
 		-Dandroid-stub=true \
 		-Dgallium-drivers= \
 		-Dvulkan-drivers=freedreno \
@@ -181,20 +167,21 @@ EOF
 		-Degl=disabled \
 		-Dglx=disabled \
 		-Dzstd=disabled \
+		-Dspirv-tools=disabled \
 		-Dwerror=false \
 		-Dandroid-libbacktrace=disabled \
-		--force-fallback-for=spirv-tools,spirv-headers \
-		--reconfigure
+		$RECONF_ARG
 
 	echo "Compiling build files..."
 	ninja -C build-android-aarch64 install
 
-	if ! [ -f /tmp/turnip-$variant/lib/libvulkan_freedreno.so ]; then
+	LIB_SO=$(find /tmp/turnip-$variant -name libvulkan_freedreno.so | head -n 1)
+	if [ -z "$LIB_SO" ] || ! [ -f "$LIB_SO" ]; then
 		echo -e "${red}Build failed!${nocolor}" && exit 1
 	fi
 
 	echo "Making the archive..."
-	cd /tmp/turnip-$variant/lib
+	cd "$(dirname "$LIB_SO")"
 
 	NAME="Mesa Turnip ${MESA_VERSION}-${GITHASH}"
 	if [[ "$variant" == *"a8xx"* ]]; then

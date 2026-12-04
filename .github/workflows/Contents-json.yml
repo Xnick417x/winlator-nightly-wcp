@@ -34,6 +34,7 @@ jobs:
               ("VKD3D", "vkd3d-nightly-"),
               ("VKD3D", "vkd3d-arm64ec-nightly-"),
               ("FEXCore", "fex-nightly-"),
+              ("FEXCore", "fex-unix-nightly-"),
               ("Box64", "box64-nightly-"),
               ("Box64", "bionic-box64-nightly-"),
               ("WOWBox64", "wowbox64-nightly-")
@@ -120,6 +121,19 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH_NAME="${{ github.ref_name }}"
           git add contents.json
-          git commit -m "Auto-update WCP Hub contents.json [skip ci]" || echo "No changes to commit"
-          git push
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Auto-update WCP Hub contents.json [skip ci]"
+          n=0
+          until [ "$n" -ge 5 ]
+          do
+            git pull origin "$BRANCH_NAME" --rebase
+            if git push origin "$BRANCH_NAME"; then exit 0; fi
+            n=$((n+1))
+            sleep 15
+          done
+          exit 1
