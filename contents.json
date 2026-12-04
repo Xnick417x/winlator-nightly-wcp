@@ -1,15 +1,15 @@
 [
   {
     "type": "Box64",
-    "verName": "Bionic-Box64-0.4.5-31e4c36c1",
+    "verName": "Bionic-Box64-0.4.5-76a690cf6",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/bionic-box64-nightly-0.4.5-31e4c36c1/Bionic-Box64-0.4.5-31e4c36c1.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/bionic-box64-nightly-0.4.5-76a690cf6/Bionic-Box64-0.4.5-76a690cf6.wcp"
   },
   {
     "type": "Box64",
-    "verName": "Box64-0.4.5-d4bb630a7",
+    "verName": "Box64-0.4.5-76a690cf6",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/box64-nightly-0.4.5-d4bb630a7/Box64-0.4.5-d4bb630a7.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/box64-nightly-0.4.5-76a690cf6/Box64-0.4.5-76a690cf6.wcp"
   },
   {
     "type": "Box64",
@@ -73,15 +73,15 @@
   },
   {
     "type": "DXVK",
-    "verName": "Dxvk-3.0.2-arm64ec-8dd0c490",
+    "verName": "Dxvk-3.2-gplasync-069a0ce1",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/dxvk-arm64ec-nightly-8dd0c490/Dxvk-3.0.2-arm64ec-8dd0c490.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/dxvk-nightly-069a0ce1/Dxvk-3.2-gplasync-069a0ce1.wcp"
   },
   {
     "type": "DXVK",
-    "verName": "Dxvk-3.0.2-gplasync-8dd0c490",
+    "verName": "Dxvk-3.2-arm64ec-069a0ce1",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/dxvk-nightly-8dd0c490/Dxvk-3.0.2-gplasync-8dd0c490.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/dxvk-arm64ec-nightly-069a0ce1/Dxvk-3.2-arm64ec-069a0ce1.wcp"
   },
   {
     "type": "DXVK",
@@ -223,9 +223,9 @@
   },
   {
     "type": "FEXCore",
-    "verName": "FEXCore-2611-ea43314f0",
+    "verName": "FEXCore-2611-fee25a8b2",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/fex-nightly-2611-ea43314f0/FEXCore-2611-ea43314f0.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/fex-nightly-2611-fee25a8b2/FEXCore-2611-fee25a8b2.wcp"
   },
   {
     "type": "FEXCore",
@@ -397,15 +397,15 @@
   },
   {
     "type": "VKD3D",
-    "verName": "Vkd3d-3.1-arm64ec-55efc532",
+    "verName": "Vkd3d-3.1-0959f0e4",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/vkd3d-arm64ec-nightly-55efc532/Vkd3d-3.1-arm64ec-55efc532.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/vkd3d-nightly-0959f0e4/Vkd3d-3.1-0959f0e4.wcp"
   },
   {
     "type": "VKD3D",
-    "verName": "Vkd3d-3.1-55efc532",
+    "verName": "Vkd3d-3.1-arm64ec-0959f0e4",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/vkd3d-nightly-55efc532/Vkd3d-3.1-55efc532.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/vkd3d-arm64ec-nightly-0959f0e4/Vkd3d-3.1-arm64ec-0959f0e4.wcp"
   },
   {
     "type": "VKD3D",
@@ -463,9 +463,9 @@
   },
   {
     "type": "WOWBox64",
-    "verName": "WOWBox64-0.4.5-9d0e5b1c0",
+    "verName": "WOWBox64-0.4.5-76a690cf6",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/wowbox64-nightly-0.4.5-9d0e5b1c0/WOWBox64-0.4.5-9d0e5b1c0.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/wowbox64-nightly-0.4.5-76a690cf6/WOWBox64-0.4.5-76a690cf6.wcp"
   },
   {
     "type": "WOWBox64",
