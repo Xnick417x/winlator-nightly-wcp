@@ -28,7 +28,7 @@ jobs:
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             echo "should_build=true" >> $GITHUB_OUTPUT
           else
-            if gh release list --repo ${{ github.repository }} --limit 100 | grep -q -- "-$COMMIT_HASH"; then
+            if gh release list --repo ${{ github.repository }} --limit 100 --json tagName --jq '.[].tagName' | grep -qE "^nightly-Turnip-.*-$COMMIT_HASH$"; then
               echo "should_build=false" >> $GITHUB_OUTPUT
             else
               echo "should_build=true" >> $GITHUB_OUTPUT
@@ -62,8 +62,8 @@ jobs:
       - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ninja-build patchelf unzip flex bison git perl python3-pip glslang-tools curl zip patch jq wget
-          pip3 install --break-system-packages meson mako
+          sudo apt-get install -y ninja-build patchelf unzip flex bison git perl python3-pip glslang-tools curl zip patch jq wget ccache pkg-config
+          pip3 install --break-system-packages meson mako pyyaml packaging
 
       - name: Cache Android NDK
         id: cache-ndk

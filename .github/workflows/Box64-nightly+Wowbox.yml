@@ -34,8 +34,8 @@ jobs:
           then
             echo "SHOULD_BUILD=true" >> $GITHUB_ENV
           else
-            if gh release list --repo ${{ github.repository }} --limit 100 |
-            grep -q -- "-$SHORT_HASH"; then
+            if gh release list --repo ${{ github.repository }} --limit 100 --json tagName --jq '.[].tagName' |
+            grep -qE "^box64-nightly-.*-$SHORT_HASH$"; then
               echo "SHOULD_BUILD=false" >> $GITHUB_ENV
             else
               echo "SHOULD_BUILD=true" >> $GITHUB_ENV
@@ -234,8 +234,8 @@ jobs:
           then
             echo "SHOULD_BUILD=true" >> $GITHUB_ENV
           else
-            if gh release list --repo ${{ github.repository }} --limit 100 |
-            grep -q -- "-$SHORT_HASH"; then
+            if gh release list --repo ${{ github.repository }} --limit 100 --json tagName --jq '.[].tagName' |
+            grep -qE "^wowbox64-nightly-.*-$SHORT_HASH$"; then
               echo "SHOULD_BUILD=false" >> $GITHUB_ENV
             else
               echo "SHOULD_BUILD=true" >> $GITHUB_ENV
@@ -246,7 +246,7 @@ jobs:
         if: env.SHOULD_BUILD == 'true'
         run: |
           sudo apt-get update
-          sudo apt-get install -y git cmake make python3 wget tar ccache
+          sudo apt-get install -y git cmake make python3 wget tar ccache gcc-aarch64-linux-gnu
 
       - name: Cache llvm-mingw
         if: env.SHOULD_BUILD == 'true'
@@ -322,9 +322,10 @@ jobs:
           cmake ../source \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache \
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
-            -DCMAKE_C_COMPILER=aarch64-w64-mingw32-gcc \
+            -DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc \
             -DWOW64=1 \
             -DARM_DYNAREC=1 \
+            -DNOBOX64=1 \
             -DCMAKE_BUILD_TYPE=Release
           make -j$(nproc) wowbox64
 
