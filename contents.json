@@ -73,15 +73,15 @@
   },
   {
     "type": "DXVK",
-    "verName": "Dxvk-3.2-arm64ec-ac01fcec",
+    "verName": "Dxvk-3.2-arm64ec-2af99a7f",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/dxvk-arm64ec-nightly-ac01fcec/Dxvk-3.2-arm64ec-ac01fcec.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/dxvk-arm64ec-nightly-2af99a7f/Dxvk-3.2-arm64ec-2af99a7f.wcp"
   },
   {
     "type": "DXVK",
-    "verName": "Dxvk-3.2-gplasync-ac01fcec",
+    "verName": "Dxvk-3.2-gplasync-2af99a7f",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/dxvk-nightly-ac01fcec/Dxvk-3.2-gplasync-ac01fcec.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/dxvk-nightly-2af99a7f/Dxvk-3.2-gplasync-2af99a7f.wcp"
   },
   {
     "type": "DXVK",
@@ -223,15 +223,15 @@
   },
   {
     "type": "FEXCore",
-    "verName": "FEXCore-2612-18f5d5233",
+    "verName": "FEXCore-2612-25dc8d3a8",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/fex-nightly-2612-18f5d5233/FEXCore-2612-18f5d5233.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/fex-nightly-2612-25dc8d3a8/FEXCore-2612-25dc8d3a8.wcp"
   },
   {
     "type": "FEXCore",
-    "verName": "FEXCore-2612-18f5d5233-unix",
+    "verName": "FEXCore-2612-25dc8d3a8-unix",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/fex-unix-nightly-2612-18f5d5233/FEXCore-2612-18f5d5233-unix.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/fex-unix-nightly-2612-25dc8d3a8/FEXCore-2612-25dc8d3a8-unix.wcp"
   },
   {
     "type": "FEXCore",
