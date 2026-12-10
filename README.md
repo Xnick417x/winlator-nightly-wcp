@@ -52,7 +52,7 @@ For Driver manager URL. Paste main repo URL.
 | **Box64** (Non standard - wip) | [**Download Latest**](https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/bionic-box64-nightly-0.4.5-3c3aa710a/Bionic-Box64-0.4.5-3c3aa710a.wcp) | [View History](https://github.com/Xnick417x/winlator-nightly-wcp/releases?q=bionic-box64-nightly+NOT+Weekly&expanded=true) |
 | **WOWBox64** | [**Download Latest**](https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/wowbox64-nightly-0.4.5-d1d330840/WOWBox64-0.4.5-d1d330840.wcp) | [View History](https://github.com/Xnick417x/winlator-nightly-wcp/releases?q=wowbox64-nightly+NOT+Weekly&expanded=true) |
 | **DXVK** (Pre-Regress Standard) | [**Download Latest**](https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/dxvk-pre-regress-nightly-4e89ac38/Dxvk-3.2.1-pre-regress-4e89ac38.wcp) | [View History](https://github.com/Xnick417x/winlator-nightly-wcp/releases?q=dxvk-pre-regress-nightly+NOT+arm64ec+NOT+Weekly&expanded=true) |
-| **DXVK** (Pre-Regress ARM64EC) | [**Download Latest**](https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/dxvk-arm64ec-pre-regress-nightly-4e89ac38/Dxvk-3.2.1-arm64ec-pre-regress-4e89ac38.wcp) | [View History](https://github.com/Xnick417x/winlator-nightly-wcp/releases?q=dxvk-arm64ec-pre-regress-nightly+NOT+Weekly&expanded=true) |
+| **DXVK** (Pre-Regress ARM64EC) | [**Download Latest**](https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/dxvk-arm64ec-pre-regress-nightly-167f9de1/Dxvk-3.2.1-arm64ec-pre-regress-167f9de1.wcp) | [View History](https://github.com/Xnick417x/winlator-nightly-wcp/releases?q=dxvk-arm64ec-pre-regress-nightly+NOT+Weekly&expanded=true) |
 
 ### Stable Builds
 
