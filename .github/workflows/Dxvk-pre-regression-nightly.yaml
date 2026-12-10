@@ -14,7 +14,7 @@ env:
 jobs:
   build-standard:
     name: Build DXVK (Pre-Regress Standard)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout User Repo (For Patches)
         uses: actions/checkout@v4

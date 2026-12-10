@@ -11,7 +11,7 @@ permissions:
 jobs:
   build-android-native:
     name: Build Box64 (Android Native)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -211,7 +211,7 @@ jobs:
           exit 1
   build-wowbox64:
     name: Build WOWBox64 (MinGW)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4

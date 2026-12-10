@@ -11,7 +11,7 @@ permissions:
 jobs:
   build-standard:
     name: Build DXVK (Standard)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout User Repo
         uses: actions/checkout@v4

@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   check-upstream:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       should_build: ${{ steps.check.outputs.should_build }}
       commit_hash: ${{ steps.check.outputs.commit_hash }}
@@ -38,7 +38,7 @@ jobs:
   build-turnip:
     needs: check-upstream
     if: needs.check-upstream.outputs.should_build == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -99,7 +99,7 @@ jobs:
   release-turnip:
     needs: [check-upstream, build-turnip]
     if: needs.check-upstream.outputs.should_build == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       COMMIT_HASH: ${{ needs.check-upstream.outputs.commit_hash }}
       MESA_VERSION: ${{ needs.check-upstream.outputs.mesa_version }}
