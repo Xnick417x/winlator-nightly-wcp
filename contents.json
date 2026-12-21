@@ -1,15 +1,15 @@
 [
   {
     "type": "Box64",
-    "verName": "Bionic-Box64-0.4.5-f72ed4e38",
+    "verName": "Bionic-Box64-0.4.5-909383569",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/bionic-box64-nightly-0.4.5-f72ed4e38/Bionic-Box64-0.4.5-f72ed4e38.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/bionic-box64-nightly-0.4.5-909383569/Bionic-Box64-0.4.5-909383569.wcp"
   },
   {
     "type": "Box64",
-    "verName": "Box64-0.4.5-f72ed4e38",
+    "verName": "Box64-0.4.5-909383569",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/box64-nightly-0.4.5-f72ed4e38/Box64-0.4.5-f72ed4e38.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/box64-nightly-0.4.5-909383569/Box64-0.4.5-909383569.wcp"
   },
   {
     "type": "Box64",
@@ -73,15 +73,15 @@
   },
   {
     "type": "DXVK",
-    "verName": "Dxvk-3.2.1-gplasync-882df465",
+    "verName": "Dxvk-3.2.1-gplasync-104cf5c7",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/dxvk-nightly-882df465/Dxvk-3.2.1-gplasync-882df465.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/dxvk-nightly-104cf5c7/Dxvk-3.2.1-gplasync-104cf5c7.wcp"
   },
   {
     "type": "DXVK",
-    "verName": "Dxvk-3.2.1-arm64ec-882df465",
+    "verName": "Dxvk-3.2.1-arm64ec-104cf5c7",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/dxvk-arm64ec-nightly-882df465/Dxvk-3.2.1-arm64ec-882df465.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/dxvk-arm64ec-nightly-104cf5c7/Dxvk-3.2.1-arm64ec-104cf5c7.wcp"
   },
   {
     "type": "DXVK",
@@ -469,9 +469,9 @@
   },
   {
     "type": "WOWBox64",
-    "verName": "WOWBox64-0.4.5-f72ed4e38",
+    "verName": "WOWBox64-0.4.5-909383569",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/wowbox64-nightly-0.4.5-f72ed4e38/WOWBox64-0.4.5-f72ed4e38.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/wowbox64-nightly-0.4.5-909383569/WOWBox64-0.4.5-909383569.wcp"
   },
   {
     "type": "WOWBox64",
