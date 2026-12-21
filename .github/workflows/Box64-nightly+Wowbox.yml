@@ -253,14 +253,14 @@ jobs:
         id: cache-llvm-mingw
         uses: actions/cache@v4
         with:
-          path: llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64
-          key: llvm-mingw-20240619
+          path: llvm-mingw-20260616-ucrt-ubuntu-22.04-x86_64
+          key: llvm-mingw-20260616
 
       - name: Setup Toolchain
         if: env.SHOULD_BUILD == 'true' && steps.cache-llvm-mingw.outputs.cache-hit != 'true'
         run: |
-          LLVM_MINGW_VERSION=20240619
-          wget -q https://github.com/mstorsjo/llvm-mingw/releases/download/${LLVM_MINGW_VERSION}/llvm-mingw-${LLVM_MINGW_VERSION}-ucrt-ubuntu-20.04-x86_64.tar.xz
+          LLVM_MINGW_VERSION=20260616
+          wget -q https://github.com/mstorsjo/llvm-mingw/releases/download/${LLVM_MINGW_VERSION}/llvm-mingw-${LLVM_MINGW_VERSION}-ucrt-ubuntu-22.04-x86_64.tar.xz
           tar -xf llvm-mingw-*.tar.xz
           rm llvm-mingw-*.tar.xz
 
