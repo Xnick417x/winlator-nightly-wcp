@@ -223,15 +223,15 @@
   },
   {
     "type": "FEXCore",
-    "verName": "FEXCore-2612-77f89219b",
+    "verName": "FEXCore-2612-b90febffe",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/fex-nightly-2612-77f89219b/FEXCore-2612-77f89219b.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/fex-nightly-2612-b90febffe/FEXCore-2612-b90febffe.wcp"
   },
   {
     "type": "FEXCore",
-    "verName": "FEXCore-2612-77f89219b-unix",
+    "verName": "FEXCore-2612-b90febffe-unix",
     "verCode": "0",
-    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/fex-unix-nightly-2612-77f89219b/FEXCore-2612-77f89219b-unix.wcp"
+    "remoteUrl": "https://github.com/Xnick417x/winlator-nightly-wcp/releases/download/fex-unix-nightly-2612-b90febffe/FEXCore-2612-b90febffe-unix.wcp"
   },
   {
     "type": "FEXCore",
